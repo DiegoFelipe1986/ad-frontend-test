@@ -21,6 +21,7 @@ const GameList = ({ games, hasMore, onLoadMore, loadingMore }: GameListProps) =>
                 genre={game.genre}
                 price={game.price}
                 image={game.image}
+                description={game.description}
                 isNew={game.isNew}
             />
         ))}
@@ -38,7 +39,7 @@ const GameList = ({ games, hasMore, onLoadMore, loadingMore }: GameListProps) =>
                     {loadingMore ? 'Loading...' : 'See More'}
                 </button>
             </div>
-         )}
+        )}
     </>
   )
 }

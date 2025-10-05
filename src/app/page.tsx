@@ -52,17 +52,15 @@ export default function Home() {
     <>
 		<main className="min-h-screen">
 			<div className="container mx-auto px-4">
-				<div className="flex justify-between items-start mb-6 mt-8">
-					<h1 className="text-3xl font-bold text-gray-800">
-						Top Sellers
-					</h1>
-					<div className="mb-8">
-						<GenreFilter 
-							availableGenres={availableGenres}
-							selectedGenre={selectedGenre}
-							onGenreChange={handleGenreChange}
-						/>
-					</div>
+				<h1 className="text-3xl font-bold text-gray-800 mt-8 mb-6">
+					Top Sellers
+				</h1>
+				<div className="mb-8">
+					<GenreFilter 
+						availableGenres={availableGenres}
+						selectedGenre={selectedGenre}
+						onGenreChange={handleGenreChange}
+					/>
 				</div>
 			</div>
 			<hr className="border-gray-200 mt-8" />

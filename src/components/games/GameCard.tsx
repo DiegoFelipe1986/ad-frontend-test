@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react'
 import Image from 'next/image';
+import { useCart } from '@/contexts/CartContext';
 
 interface GameCardProps {
     id: string;
@@ -8,11 +9,18 @@ interface GameCardProps {
     genre: string;
     price: number;
     image: string;
+    description: string;
     isNew: boolean;
 }
 
-const GameCard = ({ id, name, genre, price, image, isNew }: GameCardProps) => {
+const GameCard = ({ id, name, genre, price, image, description, isNew }: GameCardProps) => {
   const [showTooltip, setShowTooltip] = useState(false);
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    console.log('Adding to cart:', { id, name, genre, price, image, description, isNew });
+    addToCart({ id, name, genre, price, image, description, isNew });
+  };
 
   return (
     <>
@@ -56,7 +64,10 @@ const GameCard = ({ id, name, genre, price, image, isNew }: GameCardProps) => {
                 <span className="text-black font-bold whitespace-nowrap">${price}</span>
                 </div>
 
-                <button className="w-full bg-white border border-black text-black py-3 px-4 rounded uppercase text-sm font-medium hover:bg-gray-50 transition-colors">
+                <button 
+                  onClick={handleAddToCart}
+                  className="w-full bg-white border border-black text-black py-3 px-4 rounded uppercase text-sm font-medium hover:bg-gray-50 transition-colors"
+                >
                     add to Cart
                 </button>
             </div>

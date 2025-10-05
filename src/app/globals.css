@@ -2,3 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+.header-bg {
+    background-color: #EEEEEE;
+    height: 64px;
+    display: flex;
+    align-items: center;
+}
+
+.gamer-logo {
+    font-family: Inter, sans-serif;
+    
+    font-size: 24px;
+    color: #585660; 
+}
+
+.footer-bg {
+    background-color: #404040;
+    width: 100%;
+    height: 170px;
+    display: flex;
+    align-items: center;
+}

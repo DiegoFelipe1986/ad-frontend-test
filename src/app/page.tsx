@@ -11,13 +11,16 @@ export default function Home() {
   const [loadingMore, setLoadingMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
+  const [selectedGenre, setSelectedGenre] = useState<string>('');
+  const [availableGenres, setAvailableGenres] = useState<string[]>([]);
 
   useEffect(() => {
     const loadGames = async () => {
       try {
-        const gamesData = await fetchGames(undefined, currentPage);
+        const gamesData = await fetchGames(selectedGenre, currentPage);
         if (currentPage === 1) {
           setGames(gamesData.games);
+          setAvailableGenres(gamesData.availableFilters);
         } else {
           setGames(prev => [...prev, ...gamesData.games]);
         }
@@ -31,27 +34,36 @@ export default function Home() {
     };
 
     loadGames();
-  }, [currentPage]);
+  }, [currentPage, selectedGenre]);
 
   const handleLoadMore = () => {
     setLoadingMore(true);
     setCurrentPage(prev => prev + 1);
   };
 
+  const handleGenreChange = (genre: string) => {
+    setSelectedGenre(genre);
+    setCurrentPage(1);
+    setGames([]);
+    setLoading(true);
+  };
+
   return (
     <>
 		<main className="min-h-screen">
 			<div className="container mx-auto px-4">
-				<div className="flex justify-between items-start mb-6">
-					<h1 className="text-3xl font-bold text-gray-800 mt-8">
-					Top Sellers
-				</h1>
-
+				<div className="flex justify-between items-start mb-6 mt-8">
+					<h1 className="text-3xl font-bold text-gray-800">
+						Top Sellers
+					</h1>
+					<div className="mb-8">
+						<GenreFilter 
+							availableGenres={availableGenres}
+							selectedGenre={selectedGenre}
+							onGenreChange={handleGenreChange}
+						/>
+					</div>
 				</div>
-				<div className="mb-8">
-					<GenreFilter />
-				</div>
-				
 			</div>
 			<hr className="border-gray-200 mt-8" />
 			

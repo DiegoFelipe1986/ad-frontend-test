@@ -40,9 +40,9 @@ const GameCard = ({ id, name, genre, price, image, isNew }: GameCardProps) => {
                 <div className="flex justify-between items-center">
                 <div className="relative flex-1 pr-2 min-w-0">
                     <h3 
-                    className="text-black font-medium truncate cursor-help block overflow-hidden" 
-                    onMouseEnter={() => setShowTooltip(true)}
-                    onMouseLeave={() => setShowTooltip(false)}
+                        className="text-black font-medium truncate cursor-help block overflow-hidden" 
+                        onMouseEnter={() => setShowTooltip(true)}
+                        onMouseLeave={() => setShowTooltip(false)}
                     >
                     {name}
                     </h3>
@@ -56,7 +56,7 @@ const GameCard = ({ id, name, genre, price, image, isNew }: GameCardProps) => {
                 <span className="text-black font-bold whitespace-nowrap">${price}</span>
                 </div>
 
-                <button className="w-full bg-white border border-black text-black py-2 px-4 rounded uppercase text-sm font-medium hover:bg-gray-50 transition-colors">
+                <button className="w-full bg-white border border-black text-black py-3 px-4 rounded uppercase text-sm font-medium hover:bg-gray-50 transition-colors">
                     add to Cart
                 </button>
             </div>

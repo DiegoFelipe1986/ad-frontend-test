@@ -18,8 +18,8 @@ const GameCard = ({ id, name, genre, price, image, description, isNew }: GameCar
   const { addToCart } = useCart();
 
   const handleAddToCart = () => {
-    console.log('Adding to cart:', { id, name, genre, price, image, description, isNew });
-    addToCart({ id, name, genre, price, image, description, isNew });
+    const gameData = { id, name, genre, price, image, description, isNew };
+    addToCart(gameData);
   };
 
   return (
